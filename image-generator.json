@@ -1,0 +1,28 @@
+{
+	"family": "image-description",
+	"taskRoleArn": "arn:aws:iam::603321723110:role/ecsTaskExecutionRole",
+	"containerDefinitions": [{
+		"name": "image-description",
+		"image": "603321723110.dkr.ecr.ap-south-1.amazonaws.com/image-description-generator:GIT_COMMIT",
+		"cpu": 200,
+		"memory": 500,
+		"memoryReservation": 300,
+		"volumesFrom": [],
+		"portMappings": [{
+			"hostPort": 0,
+			"containerPort": 5556,
+			"protocol": "tcp"
+		}],
+		"logConfiguration": {
+			"logDriver": "awslogs",
+			"options": {
+			  "awslogs-group": "GROUP_NAME",
+			  "awslogs-region": "ap-south-1",
+			  "awslogs-stream-prefix": "image-description"
+			}
+		  },
+		"essential": true,
+		"environment": [],
+		"mountPoints": []
+	}]
+}

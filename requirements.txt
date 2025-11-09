@@ -1,0 +1,7 @@
+Flask
+Flask_Cors
+python-dotenv
+google-generativeai
+Pillow
+anthropic
+openai

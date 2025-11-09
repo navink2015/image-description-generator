@@ -1,0 +1,33 @@
+{
+	"requiresCompatibilities": [
+	  "EXTERNAL"
+	],
+	"containerDefinitions": [
+	  {
+		"name": "image-description",
+		"image": "634677623658.dkr.ecr.us-east-1.amazonaws.com/image-description-generation:GIT_COMMIT",
+		"memory":500 ,
+        "memoryReservation":300,
+		"cpu":200 ,
+		"essential": true,
+    "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "GROUP_NAME",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "image-description"
+        }
+      },
+		"portMappings": [
+		  {
+			"containerPort": 5556,
+			"hostPort": 27036,
+			"protocol": "tcp"
+		  }
+		]
+	  }
+	],
+    "networkMode": "bridge",
+	"family": "image-description",
+	"taskRoleArn": "arn:aws:iam::634677623658:role/ecsanywhererole"
+  }
